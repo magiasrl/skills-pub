@@ -2,9 +2,9 @@
 
 ## Connessione e ambito
 
-Usa il profilo Oracle configurato per l'ambiente di lavoro. Se necessario, chiedi l'alias di connessione, lo schema, la società e la divisione. L'account Oracle e il codice operatore ERP possono essere diversi. Verifica `USER` e `SYS_CONTEXT('USERENV','SERVICE_NAME')` prima di procedere. Se l'ambiente è incerto, chiariscilo prima di accedere ai dati.
+Apri SQLcl con `sql /nolog` e usa `CONNECT -name <connessione>` con l'alias del profilo. Prima di ogni accesso ai dati confronta `USER` e `SYS_CONTEXT('USERENV','SERVICE_NAME')` con `utente_db` e `servizio`. In caso di discordanza fermati e risolvi la connessione. Qualifica gli oggetti con lo schema verificato e applica i filtri di società e divisione. Distingui l'account Oracle dall'operatore ERP destinatario.
 
-Usa l'autenticazione locale configurata o lascia che l'utente inserisca la password al prompt di SQLcl. Tieni le credenziali fuori da chat, script, log e repository. Per l'ispezione apri una transazione con `SET TRANSACTION READ ONLY` e chiudila con `EXIT ROLLBACK`.
+In caso di credenziali scadute segui solo il [passaggio SQLcl](configurazione.md#oracle-e-operatore). Tieni le credenziali fuori da chat, script, log e repository. Per l'ispezione apri una transazione con `SET TRANSACTION READ ONLY` e chiudila con `EXIT ROLLBACK`.
 
 ## Ticket e foglie
 
